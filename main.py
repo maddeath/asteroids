@@ -1,5 +1,5 @@
-import pygame, constants, circleshape, player
-from logger import log_state
+import pygame, constants, circleshape, player, sys
+from logger import log_state, log_event
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 
@@ -28,6 +28,12 @@ def main():
 
         screen.fill("black")
         updatable.update(dt)
+
+        for space_rock in asteroids:
+            if space_rock.collides_with(character):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
         for thing in drawable:
             thing.draw(screen)
         pygame.display.flip()
