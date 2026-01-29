@@ -1,6 +1,5 @@
 import pygame, constants, circleshape, player
 from logger import log_state
-pygame.init()
 
 
 def main():
